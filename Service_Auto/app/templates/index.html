@@ -1,0 +1,34 @@
+{% extends 'baza.html' %}
+{% block continut %}
+<div class="antet">
+    <div>
+        <h1>Panou de lucru</h1>
+        <p class="secundar">Baza de date <code>{{ baza }}</code></p>
+    </div>
+    <a class="buton" href="{{ url_for('formular', sectiune='programari') }}">Adaugă o programare</a>
+</div>
+<div class="indicatori">
+    {% for nume, sectiune, valoare in valori %}
+    <a href="{{ url_for('lista', sectiune=sectiune) }}"><strong>{{ valoare }}</strong>{{ nume }}</a>
+    {% endfor %}
+</div>
+<h2>Programări active</h2>
+{% if urmatoarele %}
+<div class="tabel">
+    <table>
+        <thead><tr><th>Data și ora</th><th>Mașină</th><th>Motiv</th><th>Stare</th><th>Acțiune</th></tr></thead>
+        <tbody>
+        {% for rand in urmatoarele %}
+        <tr>
+            <td>{{ rand.data_programare }}</td><td>{{ rand.numar_inmatriculare }}</td>
+            <td>{{ rand.motiv }}</td><td>{{ statusuri[rand.status] }}</td>
+            <td><a href="{{ url_for('formular', sectiune='programari', identificator=rand.id_programare) }}">Deschide</a></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="gol">Nu există programări active.</p>
+{% endif %}
+{% endblock %}

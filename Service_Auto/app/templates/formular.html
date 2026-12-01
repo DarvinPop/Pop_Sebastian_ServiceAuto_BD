@@ -1,0 +1,53 @@
+{% extends 'baza.html' %}
+{% block titlu %}{{ tabel.titlu }} · Service Auto{% endblock %}
+{% block continut %}
+<p><a href="{{ url_for('lista', sectiune=sectiune) }}">Înapoi la {{ tabel.titlu|lower }}</a></p>
+<h1>{{ 'Editare' if identificator else 'Înregistrare nouă' }} · {{ tabel.titlu }}</h1>
+{% if sectiune == 'piese' %}
+<p class="secundar">Stocul înregistrat include piesele alocate. Disponibilul apare în lista de piese.</p>
+{% elif sectiune == 'facturi' %}
+<p class="secundar">{{ 'Total de la emitere: ' ~ valori.total ~ ' lei.' if identificator else 'Totalul facturii se preia din devizul curent al programării.' }}</p>
+{% elif sectiune == 'consum' and identificator %}
+<p class="secundar">Preț la utilizare: {{ valori.pret_la_utilizare }} lei.</p>
+{% endif %}
+<form method="post" class="editor">
+    <input type="hidden" name="token" value="{{ token }}">
+    {% for camp in campuri %}
+    {% set valoare = valori.get(camp.nume) if valori.get(camp.nume) is not none else '' %}
+    <label for="{{ camp.nume }}">{{ camp.eticheta }}{% if not camp.obligatoriu %} <span>(opțional)</span>{% endif %}</label>
+    {% if camp.referinta or camp.optiuni %}
+    <select name="{{ camp.nume }}" id="{{ camp.nume }}" required>
+        {% if camp.referinta %}
+        <option value="">Alege o înregistrare</option>
+        {% for id, eticheta in referinte[camp.nume].items() %}
+        <option value="{{ id }}" {% if valoare|string == id|string %}selected{% endif %}>{{ eticheta }}</option>
+        {% endfor %}
+        {% else %}
+        {% for id in camp.optiuni %}
+        <option value="{{ id }}" {% if valoare == id %}selected{% endif %}>{{ statusuri[id] }}</option>
+        {% endfor %}
+        {% endif %}
+    </select>
+    {% if camp.referinta and not referinte[camp.nume] %}
+    <small>Nu există înregistrări disponibile pentru acest câmp.</small>
+    {% endif %}
+    {% else %}
+    <input id="{{ camp.nume }}" name="{{ camp.nume }}"
+           type="{{ 'number' if camp.tip in ('integer', 'decimal') else camp.tip }}"
+           value="{{ valoare|string|replace(' ', 'T') if camp.tip == 'datetime-local' else valoare }}"
+           {% if camp.tip in ('integer', 'decimal') %}min="{{ camp.minim }}" step="{{ '0.01' if camp.tip == 'decimal' else '1' }}"{% endif %}
+           {% if camp.tip == 'datetime-local' %}step="1"{% endif %}
+           {% if camp.nume == 'an_fabricatie' %}max="2100"{% endif %}
+           {% if camp.obligatoriu %}required{% endif %}>
+    {% endif %}
+    {% endfor %}
+    <button>Salvează</button>
+</form>
+{% if identificator %}
+<form method="post" class="stergere" action="{{ url_for('sterge', sectiune=sectiune, identificator=identificator) }}"
+      onsubmit="return confirm('Ștergi această înregistrare?');">
+    <input type="hidden" name="token" value="{{ token }}">
+    <button class="pericol">Șterge înregistrarea</button>
+</form>
+{% endif %}
+{% endblock %}

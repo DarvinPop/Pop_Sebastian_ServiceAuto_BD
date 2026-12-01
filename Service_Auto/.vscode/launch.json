@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Service Auto (demo)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/app/__main__.py",
+            "args": ["--demo"],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "windows": {
+                "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "console": "integratedTerminal"
+        }
+    ]
+}

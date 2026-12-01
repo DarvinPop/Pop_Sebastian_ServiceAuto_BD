@@ -1,0 +1,44 @@
+{% extends 'baza.html' %}
+{% block titlu %}{{ titlu }} · Service Auto{% endblock %}
+{% block continut %}
+<h1>{{ titlu }}</h1>
+{% if ai %}
+<p class="secundar">Grupează mașinile după numărul vizitelor finalizate și costul mediu al devizului.</p>
+<form method="post" class="spatiu">
+    <input type="hidden" name="token" value="{{ token }}">
+    <button>Calculează profilurile</button>
+</form>
+{% elif interogari %}
+<p><a href="{{ url_for('istoric') }}">Caută în istoricul unei mașini</a></p>
+<ol class="rapoarte">
+    {% for nume, sql in interogari %}
+    <li><a href="{{ url_for('raport', index_raport=loop.index) }}">{{ nume.split('. ', 1)[1] }}</a></li>
+    {% endfor %}
+</ol>
+{% elif istoric %}
+<form method="get" class="cautare">
+    <label for="numar">Număr de înmatriculare</label>
+    <div class="actiuni">
+        <input id="numar" name="numar" type="search" value="{{ numar }}">
+        <button>Caută</button>
+        {% if numar %}<a href="{{ url_for('istoric') }}">Resetează</a>{% endif %}
+    </div>
+</form>
+{% else %}
+<p><a href="{{ url_for('rapoarte') }}">Înapoi la rapoarte</a></p>
+{% endif %}
+{% if randuri %}
+<div class="tabel">
+    <table>
+        <thead><tr>{% for coloana in coloane %}<th>{{ coloana }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for rand in randuri %}
+        <tr>{% for valoare in rand %}<td>{{ '—' if valoare is none else valoare }}</td>{% endfor %}</tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% elif randuri is defined %}
+<p class="gol">{{ 'Calculează profilurile ca să vezi rezultatele aici.' if ai else 'Nu există rezultate.' }}</p>
+{% endif %}
+{% endblock %}

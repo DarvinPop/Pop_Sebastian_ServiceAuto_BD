@@ -1,0 +1,44 @@
+{% extends 'baza.html' %}
+{% block titlu %}{{ tabel.titlu }} · Service Auto{% endblock %}
+{% block continut %}
+<div class="antet">
+    <h1>{{ tabel.titlu }}</h1>
+    <a class="buton" href="{{ url_for('formular', sectiune=sectiune) }}">Adaugă</a>
+</div>
+<form class="cautare" method="get">
+    <label for="q">Caută</label>
+    <div class="actiuni">
+        <input id="q" name="q" value="{{ request.args.get('q', '') }}" type="search">
+        <button class="secundar-buton">Caută</button>
+        {% if request.args.get('q') %}<a href="{{ url_for('lista', sectiune=sectiune) }}">Resetează</a>{% endif %}
+    </div>
+</form>
+{% if intrari %}
+<div class="tabel">
+    <table>
+        <thead>
+        <tr>
+            {% for camp in tabel.campuri %}<th>{{ camp.eticheta }}</th>{% endfor %}
+            {% for nume, eticheta in tabel.extra %}<th>{{ eticheta }}</th>{% endfor %}
+            <th>Acțiuni</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for id, celule, rand in intrari %}
+        <tr>
+            {% for valoare in celule %}<td>{{ '—' if valoare is none else valoare }}</td>{% endfor %}
+            <td class="actiuni">
+                {% if sectiune == 'masini' %}
+                <a href="{{ url_for('istoric', numar=rand.numar_inmatriculare) }}">Istoric</a>
+                {% endif %}
+                <a href="{{ url_for('formular', sectiune=sectiune, identificator=id) }}">Editează</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="gol">Nu există înregistrări de afișat.</p>
+{% endif %}
+{% endblock %}

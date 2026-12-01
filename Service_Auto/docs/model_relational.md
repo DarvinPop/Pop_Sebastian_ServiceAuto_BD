@@ -27,3 +27,8 @@
 Se rulează mai întâi `db/schema/01_tabele.sql`, apoi `db/schema/02_constrangeri_indexuri.sql`.
 
 Datele calendaristice sunt păstrate ca text în format ISO 8601, iar identificatorii sunt numere întregi.
+
+## Rezultatul analizei
+
+ProfilVehicul are cheia primară id_autovehicul, care este și cheie externă spre
+Autovehicul. O mașină poate avea cel mult un profil calculat.

@@ -92,3 +92,15 @@ Numărul de înmatriculare, seria de șasiu și codul piesei sunt unice. Seria d
 Status Programare: programata, confirmata, in_desfasurare, finalizata, anulata. Status Lucrare: in_asteptare, in_lucru, finalizata, anulata. Status Factura: neplatita, partiala, platita. Statusul partiala este doar o etichetă; plățile parțiale nu sunt gestionate printr-un tabel separat în această etapă.
 
 SQLite nu are un tip monetar exact. REAL este suficient pentru demonstrația de laborator; o aplicație financiară ar putea păstra sumele în bani întregi.
+
+## ProfilVehicul
+
+Tabelul păstrează ultimul rezultat al grupării K-means. Se regenerează la cerere
+și conține câte un rând pentru fiecare autovehicul inclus în calcul.
+
+| Coloană | Tip | Rol |
+| --- | --- | --- |
+| id_autovehicul | INTEGER | Cheie primară și cheie externă către Autovehicul |
+| profil | TEXT | Eticheta grupului, după costul mediu |
+| numar_programari | INTEGER | Numărul vizitelor cu statusul finalizata |
+| cost_mediu | REAL | Media devizelor vizitelor finalizate |

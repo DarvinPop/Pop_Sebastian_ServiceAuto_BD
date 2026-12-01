@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titlu %}Service Auto{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stil.css') }}">
+</head>
+<body>
+<header>
+    <div class="bara">
+        <a class="marca" href="{{ url_for('index') }}">Service Auto</a>
+        <nav aria-label="Navigare principală">
+            {% for cheie, tabel_nav in tabele.items() %}
+            <a href="{{ url_for('lista', sectiune=cheie) }}"
+               {% if sectiune == cheie %}aria-current="page"{% endif %}>{{ tabel_nav.titlu }}</a>
+            {% endfor %}
+            <a href="{{ url_for('rapoarte') }}" {% if request.endpoint in ('rapoarte', 'raport', 'istoric') %}aria-current="page"{% endif %}>Rapoarte</a>
+            <a href="{{ url_for('profiluri') }}" {% if request.endpoint == 'profiluri' %}aria-current="page"{% endif %}>Profiluri AI</a>
+        </nav>
+    </div>
+</header>
+<main>
+    {% for categorie, mesaj in get_flashed_messages(with_categories=true) %}
+    <p class="mesaj {{ categorie }}" role="status">{{ mesaj }}</p>
+    {% endfor %}
+    {% block continut %}{% endblock %}
+</main>
+</body>
+</html>

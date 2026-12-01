@@ -21,3 +21,9 @@ Datele clientului nu sunt repetate în Autovehicul. Autovehicul păstrează numa
 | Factura | id_factura determină programarea, data, totalul și statusul plății |
 
 Prețul la utilizare este păstrat pentru istoricul lucrării, chiar dacă prețul curent al piesei se schimbă. Totalul facturii reprezintă suma emisă la facturare. Modelul actual nu recalculează automat totalul când se modifică o lucrare. Unicitatea programării în Factura limitează relația la cel mult o factură pe programare.
+
+## Date calculate
+
+Devizele și stocul disponibil se consultă prin vizualizări SQL. Factura păstrează
+totalul de la emitere. ProfilVehicul stochează un rezultat de analiză care se
+poate recalcula din Programare și din devize.
