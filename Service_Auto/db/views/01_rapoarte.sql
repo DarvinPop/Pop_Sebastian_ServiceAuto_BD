@@ -30,3 +30,10 @@ FROM Programare p
 JOIN Autovehicul a ON a.id_autovehicul = p.id_autovehicul
 JOIN Client c ON c.id_client = a.id_client
 JOIN V_DevizProgramare d ON d.id_programare = p.id_programare;
+
+CREATE VIEW IF NOT EXISTS V_VerificareFacturi AS
+SELECT f.id_factura, f.id_programare, f.data_emitere, h.numar_inmatriculare,
+       f.total AS suma_facturata, h.deviz AS deviz_curent,
+       ROUND(h.deviz - f.total, 2) AS diferenta
+FROM Factura f
+JOIN V_IstoricAuto h ON h.id_programare = f.id_programare;

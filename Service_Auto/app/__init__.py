@@ -241,6 +241,20 @@ def creeaza_app(cale_baza=BAZA):
         titlu, sql = interogari[index_raport - 1]
         return rezultate(titlu, conexiune().execute(sql))
 
+    @app.get('/rapoarte/verificare-facturi')
+    def verificare_facturi():
+        toate = request.args.get('toate') == '1'
+        cursor = conexiune().execute("""
+            SELECT id_factura AS factura, id_programare AS programare,
+                   data_emitere, numar_inmatriculare AS masina,
+                   suma_facturata AS facturat_lei, deviz_curent AS deviz_curent_lei,
+                   diferenta AS diferenta_lei
+            FROM V_VerificareFacturi
+            WHERE ? OR diferenta <> 0
+            ORDER BY ABS(diferenta) DESC, id_factura DESC
+        """, (toate,))
+        return rezultate('Verificare facturi și devize', cursor, verificare=True, toate=toate)
+
     @app.get('/istoric')
     def istoric():
         numar = request.args.get('numar', '').strip()

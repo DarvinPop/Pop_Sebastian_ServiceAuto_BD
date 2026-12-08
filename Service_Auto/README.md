@@ -24,7 +24,7 @@ Pornirea acceptă și `python -m app --demo` din rădăcina proiectului. Pentru 
 
 1. Adaugă un client și apoi o mașină pe numele lui din secțiunea **Mașini**.
 2. Creează o programare. Adaugă o lucrare, un mecanic și piesele folosite. Verifică devizul din **Programări** și cantitatea disponibilă din **Piese**.
-3. Emite factura din **Facturi**. Totalul se preia din deviz și rămâne suma de la emitere.
+3. Emite factura din **Facturi**. Totalul se preia din deviz și rămâne suma de la emitere. În **Rapoarte → Verifică diferențele dintre facturi și devize**, compară factura cu devizul curent. De exemplu, o factură emisă la 345 lei și un deviz redus ulterior la 250 lei apar cu diferența de −95 lei. Opțiunea **Arată toate facturile** include și diferențele zero.
 4. Deschide istoricul unei mașini din lista **Mașini** sau consultă cele 24 de rapoarte din **Rapoarte**.
 5. În baza demo, deschide **Profiluri AI** și apasă **Calculează profilurile**. K-means grupează mașinile după numărul vizitelor finalizate și costul mediu al devizului. Rezultatele sunt salvate în SQLite la fiecare calcul.
 

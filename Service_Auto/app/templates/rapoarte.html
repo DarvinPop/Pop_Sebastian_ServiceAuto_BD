@@ -8,7 +8,12 @@
     <input type="hidden" name="token" value="{{ token }}">
     <button>Calculează profilurile</button>
 </form>
+{% elif verificare %}
+<p>Diferența este devizul curent minus suma facturată, în lei. O valoare pozitivă arată cu cât a crescut devizul după emitere, iar una negativă arată cu cât a scăzut.</p>
+<p>{% if toate %}<a href="{{ url_for('verificare_facturi') }}">Arată doar diferențele</a>{% else %}<a href="{{ url_for('verificare_facturi', toate=1) }}">Arată toate facturile</a>{% endif %}</p>
+<p><a href="{{ url_for('rapoarte') }}">Înapoi la rapoarte</a></p>
 {% elif interogari %}
+<p><a href="{{ url_for('verificare_facturi') }}">Verifică diferențele dintre facturi și devize</a></p>
 <p><a href="{{ url_for('istoric') }}">Caută în istoricul unei mașini</a></p>
 <ol class="rapoarte">
     {% for nume, sql in interogari %}

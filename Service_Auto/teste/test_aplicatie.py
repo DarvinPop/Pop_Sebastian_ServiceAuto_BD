@@ -49,6 +49,15 @@ class TestAplicatie(unittest.TestCase):
 
         self.adauga('facturi', id_programare=1, data_emitere='2026-10-22', status_plata='neplatita')
         self.assertEqual(self.db.execute('SELECT total FROM Factura').fetchone()[0], 345)
+        raport = '/rapoarte/verificare-facturi'
+        self.assertIn(raport, self.client.get('/rapoarte').get_data(as_text=True))
+        self.assertNotIn('TEST01', self.client.get(raport).get_data(as_text=True))
+        self.assertIn('TEST01', self.client.get(raport + '?toate=1').get_data(as_text=True))
+        self.trimite('/gestiune/lucrari/1/editare', id_programare=1, id_mecanic=1,
+                     descriere='Revizie', cost_manopera=125, status='finalizata')
+        self.assertEqual(self.db.execute('SELECT diferenta FROM V_VerificareFacturi').fetchone()[0], 25)
+        self.trimite('/gestiune/lucrari/1/editare', id_programare=1, id_mecanic=1,
+                     descriere='Revizie', cost_manopera=100, status='finalizata')
         self.trimite('/gestiune/consum/1-1/editare', cantitate=1)
         self.trimite('/gestiune/consum/1-2/stergere')
         self.trimite('/gestiune/facturi/1/editare', data_emitere='2026-10-22', status_plata='platita')
@@ -56,6 +65,7 @@ class TestAplicatie(unittest.TestCase):
                          (345, 'platita'))
         self.assertEqual(self.db.execute('SELECT total FROM V_DevizProgramare').fetchone()[0], 250)
 
+        self.assertIn('<td>-95.0</td>', self.client.get(raport).get_data(as_text=True))
         self.assertIn('Revizie', self.client.get('/istoric?numar=test01').get_data(as_text=True))
         protejat = self.trimite('/gestiune/clienti/1/stergere')
         self.assertIn('Ștergerea a fost blocată', protejat.get_data(as_text=True))
